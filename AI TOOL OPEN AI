@@ -1,0 +1,18 @@
+# First install the OpenAI package:
+# pip install openai
+
+from openai import OpenAI
+
+# Initialize the client with your API key
+client = OpenAI(api_key="your_api_key_here")
+
+# Example: Generate text with GPT
+response = client.chat.completions.create(
+    model="gpt-4o-mini",  # You can choose other models like gpt-4o
+    messages=[
+        {"role": "system", "content": "You are a helpful assistant."},
+        {"role": "user", "content": "Write a short poem about AI and creativity."}
+    ]
+)
+
+print(response.choices[0].message["content"])
